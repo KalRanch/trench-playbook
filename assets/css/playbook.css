@@ -1,0 +1,570 @@
+/* ==========================================================================
+   American Fork Cavemen — Trench Playbook
+   Web adaptation of the print master (cavemen-trench-playbook-editable.html).
+   Tokens, colors and type carried over verbatim from that file.
+   ========================================================================== */
+
+:root {
+  --stone:   #F4F0E6;   /* warm paper background */
+  --panel:   #FFFFFF;   /* card surface */
+  --panel-2: #EFEADE;   /* raised surface */
+  --red:     #C8102E;   /* caveman red */
+  --bone:    #23201A;   /* primary ink */
+  --ash:     #6E6857;   /* muted */
+  --line:    #E2DCCE;   /* hairline */
+  --body:    #4A4438;   /* body copy */
+
+  --display: 'Anton', Impact, 'Haettenschweiler', sans-serif;
+  --head:    'Oswald', 'Arial Narrow', system-ui, sans-serif;
+  --text:    'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --measure: 920px;
+  --gutter: clamp(20px, 5vw, 24px);
+  --nav-h: 54px;
+}
+
+/* --------------------------------------------------------------- reset -- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--bone);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4, p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Visible only on keyboard focus */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--red);
+  color: #fff;
+  padding: 12px 18px;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.skip:focus { left: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ nav --
+   Web-only addition. The print master is a linear document; on a phone at
+   practice you need to jump straight to a drill. */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(244, 240, 230, 0.93);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: var(--nav-h);
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.nav__mark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  text-decoration: none;
+  color: var(--bone);
+}
+.nav__mark img { width: 26px; height: 26px; }
+.nav__mark span {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Fade the right edge so the strip reads as scrollable on narrow screens.
+     The matching padding keeps the fade sitting over empty space when the
+     links fit (and when scrolled to the end), so it never clips a label. */
+  padding-right: 24px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+.nav__links::-webkit-scrollbar { display: none; }
+
+.nav__links a {
+  display: block;
+  white-space: nowrap;
+  padding: 6px 9px;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ash);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav__links a:hover { color: var(--bone); }
+.nav__links a[aria-current="true"] {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+/* ----------------------------------------------------------------- hero -- */
+
+.hero {
+  position: relative;
+  padding: clamp(48px, 9vw, 84px) 0 clamp(40px, 7vw, 64px);
+  border-bottom: 3px solid var(--red);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 26px);
+  pointer-events: none;
+}
+.hero > * { position: relative; }
+
+.crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.crest img { height: clamp(46px, 9vw, 58px); width: auto; flex: none; }
+.crest span {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: clamp(12px, 2.6vw, 14px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.eyebrow {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: clamp(11px, 2.5vw, 13px);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(54px, 11vw, 118px);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.title .red { color: var(--red); }
+
+.subtitle {
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: clamp(15px, 2.4vw, 20px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-top: 22px;
+}
+
+.lede {
+  max-width: 640px;
+  margin-top: 30px;
+  font-size: clamp(16px, 2vw, 18px);
+  color: var(--body);
+}
+
+/* ------------------------------------------------------------- sections -- */
+
+.section {
+  padding: clamp(44px, 8vw, 64px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.section--flush { border-bottom: 0; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+.sec-num {
+  font-family: var(--display);
+  font-size: clamp(28px, 6vw, 40px);
+  line-height: 1;
+  color: var(--red);
+}
+.sec-head h2 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sec-sub {
+  max-width: 680px;
+  margin-bottom: clamp(26px, 5vw, 38px);
+  font-size: 16px;
+  color: var(--ash);
+}
+
+/* --------------------------------------------------------- 01 principles -- */
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.principle { background: var(--panel); padding: 26px 24px; }
+.principle h3 {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.principle h3 b { color: var(--red); }
+.principle p { font-size: 15.5px; color: var(--body); }
+
+/* ------------------------------------------------------------- 02 legend -- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 22px 34px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 24px 26px;
+}
+.legend .key {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--body);
+}
+.legend svg { flex: none; }
+
+/* -------------------------------------------------------------- drills -- */
+
+.drill {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: 3px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+.drill:last-child { margin-bottom: 0; }
+
+.drill-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 16px clamp(18px, 4vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+.drill-no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(44px, 9vw, 52px);
+  height: clamp(44px, 9vw, 52px);
+  background: var(--red);
+  border-radius: 3px;
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(30px, 6vw, 38px);
+  line-height: 0.8;
+}
+.drill-name {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(17px, 3.4vw, 20px);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.drill-builds {
+  margin-top: 4px;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: clamp(11px, 2.4vw, 13px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.drill-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.drill-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 20px;
+  background: var(--stone);
+  border-right: 1px solid var(--line);
+}
+/* Diagrams are cropped viewBoxes; let them scale to the column rather than
+   the print master's fixed 340x168 cap. */
+.drill-diagram svg {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+}
+
+.drill-text { padding: 18px clamp(18px, 4vw, 24px); min-width: 0; }
+.drill-text h4 {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ash);
+  margin-bottom: 7px;
+}
+.drill-text h4:not(:first-child) { margin-top: 14px; }
+.drill-text p { font-size: 14.5px; line-height: 1.5; color: var(--body); }
+.drill-text b { color: var(--red); }
+
+.cues li {
+  position: relative;
+  padding-left: 19px;
+  margin-bottom: 5px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--body);
+}
+.cues li:last-child { margin-bottom: 0; }
+.cues li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--red);
+  transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------- 06 safety -- */
+
+.safety {
+  background: var(--panel);
+  border: 1px solid var(--red);
+  border-radius: 3px;
+  padding: clamp(22px, 5vw, 30px);
+}
+.safety .sec-head { margin-bottom: 0; }
+.safety .sec-head h2 { font-size: clamp(22px, 4.4vw, 26px); }
+.safety p { margin-bottom: 12px; color: #3A352C; }
+.safety p:first-of-type { margin-top: 16px; }
+.safety p:last-child { margin-bottom: 0; }
+.safety b { color: var(--red); }
+
+.tag {
+  color: var(--red);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200, 16, 46, 0.4);
+}
+.tag:hover { border-bottom-color: var(--red); }
+
+/* ----------------------------------------------------------- 07 practice -- */
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.flow .blk { background: var(--panel); padding: 20px; min-width: 0; }
+.flow .t {
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--red);
+}
+.flow .m {
+  margin: 6px 0 4px;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.flow .d { font-size: 13.5px; color: var(--ash); }
+
+/* --------------------------------------------------------------- footer -- */
+
+.foot {
+  padding: clamp(36px, 7vw, 48px) 0 clamp(20px, 5vw, 32px);
+  text-align: center;
+}
+.foot img { height: 50px; width: auto; margin-bottom: 14px; }
+.foot p {
+  margin: 4px 0;
+  font-family: var(--head);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.foot p + p { color: #5F594D; }
+
+/* Motto band. Static in the flow on screen — a fixed bar would eat 40px of
+   a phone viewport for the whole scroll. Restored to fixed for print, where
+   position:fixed is what makes it repeat on every page. */
+.motto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  padding: 14px 16px;
+  background: var(--stone);
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.motto .sep { color: var(--red); font-size: 7px; letter-spacing: 0; }
+
+/* ---------------------------------------------------------- breakpoints -- */
+
+@media (max-width: 680px) {
+  .drill-body { grid-template-columns: 1fr; }
+  .drill-diagram {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .principles { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: repeat(2, 1fr); }
+  .flow .blk:last-child { grid-column: 1 / -1; }
+  .legend { gap: 18px 24px; }
+  .sec-head { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* --------------------------------------------------------------- print --
+   Mirrors the print master so the site still exports a clean sideline PDF:
+   File > Print > Save as PDF, margins None, Background graphics on. */
+
+@media print {
+  @page { size: 10in 13in; margin: 0; }
+
+  html, body { background: var(--stone); }
+  body { padding-bottom: 30px; }
+
+  .nav, .skip { display: none; }
+
+  .wrap { max-width: 880px; }
+
+  .keep,
+  .drill,
+  .legend,
+  .safety,
+  .flow,
+  .principles { break-inside: avoid; }
+
+  .sec-head { break-after: avoid; }
+  .sec-sub { break-inside: avoid; break-after: avoid; }
+
+  .section { padding: 28px 0; border-bottom: 0; }
+  .section:first-of-type { padding-top: 36px; }
+  .section:last-of-type { padding-bottom: 48px; }
+
+  .hero { padding: 44px 0 36px; }
+  .foot { padding: 34px 0 26px; }
+
+  /* fixed => repeats at the foot of every printed page */
+  .motto {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30px;
+    padding: 0 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .drill-body { grid-template-columns: 1fr 1fr; }
+  .drill-diagram { border-right: 1px solid var(--line); border-bottom: 0; }
+  .drill-diagram svg { max-width: 340px; max-height: 168px; }
+  .principles { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: repeat(5, 1fr); }
+  .flow .blk:last-child { grid-column: auto; }
+
+  .tag { color: var(--red); }
+}
