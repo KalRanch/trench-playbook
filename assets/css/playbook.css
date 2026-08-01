@@ -424,10 +424,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Wider than a drill diagram — this one spans the whole line of scrimmage. */
 .gap-figure svg { width: 100%; height: auto; max-width: 760px; }
 
-/* Seven calls never divide evenly into the column count, so the hairlines are
-   drawn on the cells themselves rather than as a grid-gap background — that
-   way the leftover cell at the end of the last row stays paper-coloured
-   instead of showing up as a dark empty box. */
+/* Hairlines are drawn on the cells themselves rather than as a grid-gap
+   background: the column count varies with width, so the last row is often
+   short, and this keeps those leftover cells paper-coloured instead of
+   showing up as dark empty boxes. */
 .gaps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
@@ -460,19 +460,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--ash);
 }
 .gap p { font-size: 14px; line-height: 1.45; color: var(--body); }
-
-.gap-tip {
-  margin-top: 20px;
-  padding: 15px 18px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--red);
-  border-radius: 3px;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--body);
-}
-.gap-tip b { color: var(--red); }
 
 /* ------------------------------------------------------------- 06 safety -- */
 
@@ -603,7 +590,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .flow,
   .gap-figure,
   .gaps,
-  .gap-tip,
   .principles { break-inside: avoid; }
 
   .sec-head { break-after: avoid; }
